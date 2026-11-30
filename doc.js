@@ -1,8 +1,8 @@
 // Services, document: the three 16:9 pages (Overview, Systems, Performance) as HTML strings.
 // No DOM in here. The same markup is the print view of the app and services.html in the download.
-import { fmt } from './core.js?v=f884608';
-import { FIELDS, COLOR } from './pictos.js?v=f884608';
-import { display, isEmpty } from './data.js?v=f884608';
+import { fmt } from './core.js?v=6351ace';
+import { FIELDS, COLOR } from './pictos.js?v=6351ace';
+import { display, isEmpty } from './data.js?v=6351ace';
 
 // Same rules as pdf-example.html, scoped under .doc so the app can use it next to its own styles.
 export const DOC_CSS = `
@@ -20,13 +20,12 @@ export const DOC_CSS = `
 .doc .im svg { width: 100%; height: 100%; display: block; }
 .doc .cell .im { flex: 1; }
 .doc .sw { display: inline-block; width: 18px; height: 4px; vertical-align: middle; margin-right: 10px; }
-.doc .legend { display: flex; justify-content: center; gap: 30px; font-size: 13px; white-space: nowrap; }
+.doc .legend { display: grid; grid-template-columns: repeat(4, max-content); gap: 8px 36px; font-size: 15px; white-space: nowrap; }
 .doc .big { font-size: 30px; line-height: 1.1; }
 .doc .p1s { grid-template-rows: minmax(0, 1fr) auto auto; }
 .doc .p1s .side { grid-row: 1; }
-.doc .p1s .legend { grid-column: 1 / span 12; grid-row: 2; }
+.doc .p1s .legend { grid-column: 4 / span 9; grid-row: 2; }
 .doc .p1s .foot, .doc .p1s .pg, .doc .p1s .sidefoot { grid-row: 3; }
-.doc .p1s .foot { grid-column: 1 / span 12; text-align: center; }
 .doc .p1img { grid-column: 4 / span 5; }
 .doc .p1vals { grid-column: 10 / span 3; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
 .doc .val span { display: block; }
