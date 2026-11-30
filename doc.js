@@ -1,8 +1,8 @@
 // Services, document: the three 16:9 pages (Overview, Systems, Performance) as HTML strings.
 // No DOM in here. The same markup is the print view of the app and services.html in the download.
-import { fmt } from './core.js?v=8858b91';
-import { FIELDS, COLOR } from './pictos.js?v=8858b91';
-import { display, isEmpty } from './data.js?v=8858b91';
+import { fmt } from './core.js?v=618cf1c';
+import { FIELDS, COLOR } from './pictos.js?v=618cf1c';
+import { display, isEmpty } from './data.js?v=618cf1c';
 
 // Same rules as pdf-example.html, scoped under .doc so the app can use it next to its own styles.
 export const DOC_CSS = `
@@ -20,10 +20,14 @@ export const DOC_CSS = `
 .doc .im svg { width: 100%; height: 100%; display: block; }
 .doc .cell .im { flex: 1; }
 .doc .sw { display: inline-block; width: 18px; height: 4px; vertical-align: middle; margin-right: 10px; }
-.doc .legend { margin-top: auto; display: flex; flex-direction: column; gap: 7px; font-size: 15px; }
+.doc .legend { display: flex; justify-content: center; gap: 30px; font-size: 13px; white-space: nowrap; }
 .doc .big { font-size: 30px; line-height: 1.1; }
+.doc .p1s { grid-template-rows: minmax(0, 1fr) auto auto; }
+.doc .p1s .side { grid-row: 1; }
+.doc .p1s .legend { grid-column: 1 / span 12; grid-row: 2; }
+.doc .p1s .foot, .doc .p1s .pg, .doc .p1s .sidefoot { grid-row: 3; }
 .doc .p1img { grid-column: 4 / span 5; }
-.doc .p1vals { grid-column: 9 / span 4; display: flex; flex-direction: column; justify-content: space-between; }
+.doc .p1vals { grid-column: 10 / span 3; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
 .doc .val span { display: block; }
 .doc .p2 { grid-column: 4 / span 9; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--g); min-height: 0; }
 .doc .cell { display: flex; flex-direction: column; min-height: 0; }
@@ -48,8 +52,9 @@ export function pages(ctx) {
   const fields = FIELDS.filter((f) => f.id !== 'all');
   const legend = fields.map((f) => `<span><i class="sw" style="background:${col(f.id)}"></i>${f.label}</span>`).join('');
   const kinds = v.system_kinds;
-  const p1 = `<div class="sheet">
-  <div class="side"><h1>Overview</h1><div class="legend">${legend}</div></div>
+  const p1 = `<div class="sheet p1s">
+  <div class="side"><h1>Overview</h1></div>
+  <div class="legend">${legend}</div>
   <div class="p1img im">${svgs.all}</div>
   <div class="p1vals">
     <div class="val"><span class="small dim">Service systems</span><span class="big">${isEmpty(kinds.value) ? '<span class="dim">n/a</span>' : esc(typeof kinds.value === 'number' ? kinds.value + ' kinds' : kinds.value)}</span></div>
